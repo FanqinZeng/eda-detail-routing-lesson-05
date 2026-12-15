@@ -1,0 +1,277 @@
+[
+  {
+    "id": "intro",
+    "kind": "intro",
+    "title": {
+      "zh": "两步直达，为什么要走四步？",
+      "en": "Why take four steps instead of two?"
+    },
+    "units": [
+      {
+        "state": "short",
+        "zh": "起点和终点只隔两步。可是中间这条红色线段，已经被另一条网占用了。",
+        "en": "The goal is two steps away. But another net already occupies the red segment on the direct route."
+      },
+      {
+        "state": "short",
+        "zh": "如果绕到下一行，再折回来，要多走两步。你愿意付出这段额外线长吗？",
+        "en": "Dropping one row and coming back adds two steps. Would you spend that extra wire?"
+      },
+      {
+        "state": "short",
+        "zh": "先别急着选。我们需要一把能同时衡量线长与拥塞的尺子。",
+        "en": "Before choosing, we need a way to measure both length and congestion."
+      }
+    ]
+  },
+  {
+    "id": "layers",
+    "kind": "layers",
+    "title": {
+      "zh": "先区分边和障碍",
+      "en": "Tracks and obstacles"
+    },
+    "units": [
+      {
+        "state": "base",
+        "zh": "放大详细布线网格。横向一步走第一层金属，纵向一步走第二层金属。",
+        "en": "Zoom in on the routing grid. A horizontal step uses metal one. A vertical step uses metal two."
+      },
+      {
+        "state": "base",
+        "zh": "同一段线，向右走和向左走，共用同一份容量。端点对要按固定顺序记账。",
+        "en": "Travel in either direction consumes the same capacity. Store the two endpoints in a consistent order."
+      },
+      {
+        "state": "base",
+        "zh": "灰色方块完全禁止进入。红色的边可以通过，只是要付更高的代价。",
+        "en": "Gray cells forbid entry. A red edge remains available, but using it costs more."
+      }
+    ]
+  },
+  {
+    "id": "cost",
+    "kind": "cost",
+    "title": {
+      "zh": "使用量等于容量，代价是多少？",
+      "en": "What does one more wire cost?"
+    },
+    "units": [
+      {
+        "state": "clean",
+        "zh": "容量是一。现在没有占用，加一条线刚好装下。这一步只收一分。",
+        "en": "Capacity is one. The first wire fits exactly. This step costs just one point."
+      },
+      {
+        "state": "short",
+        "zh": "已经有一条线，再走一次就超出一条。基础一分，加十分罚分，一共十一分。",
+        "en": "With one wire present, the next one exceeds capacity by one. Add ten penalty points to the base cost of one."
+      },
+      {
+        "state": "more",
+        "zh": "如果原来已有两条，再进来就超出两条。代价变为二十一分。",
+        "en": "With two wires already present, adding another exceeds capacity by two. The step now costs twenty one."
+      }
+    ]
+  },
+  {
+    "id": "race",
+    "kind": "race",
+    "title": {
+      "zh": "同一张图，比较两条路径",
+      "en": "Two paths on the same grid"
+    },
+    "units": [
+      {
+        "state": "short",
+        "zh": "沿直线走，第一步十一分，第二步一分。两步走完，总计十二分。",
+        "en": "On the direct path the first step costs eleven and the second costs one. Two steps cost twelve."
+      },
+      {
+        "state": "short",
+        "zh": "另一条路先下移，再向右，接着上移，最后向右。四条空边，一共四分。",
+        "en": "Go down, right, up, then right. Each edge is free of other wires. Four steps cost four."
+      },
+      {
+        "state": "short",
+        "zh": "绕路多走两步，却省下八分。这里的分数是教学代价，不是实际延迟。",
+        "en": "The detour adds two steps and saves eight points. These scores model routing cost, not physical delay."
+      }
+    ]
+  },
+  {
+    "id": "heap",
+    "kind": "heap",
+    "title": {
+      "zh": "A* 怎样挑选下一点？",
+      "en": "How does A* pick its next node?"
+    },
+    "units": [
+      {
+        "state": "short",
+        "zh": "从起点出发。已经付出的代价记作 G。到目标的曼哈顿距离记作 H。",
+        "en": "Start with the cost already paid, called G. Let H be the Manhattan distance to the goal."
+      },
+      {
+        "state": "short",
+        "zh": "直接向右，已经花了十一分，还差一步。两项相加，候选分数是十二。",
+        "en": "Go right and pay eleven. One step remains. The sum gives this candidate a priority score of twelve."
+      },
+      {
+        "state": "short",
+        "zh": "向下走只花一分，还差三步。候选分数是四。分数越小，越优先取出。",
+        "en": "Go down and pay one. Three steps remain. That makes four. Smaller scores come out of the queue first."
+      }
+    ]
+  },
+  {
+    "id": "ties",
+    "kind": "ties",
+    "title": {
+      "zh": "同分时，按什么顺序取出？",
+      "en": "Breaking a tie in the queue"
+    },
+    "units": [
+      {
+        "state": "short",
+        "zh": "左、下、上三个方向的分数都是四。先比已付代价，再按横坐标和纵坐标排序。",
+        "en": "Left, down and up all score four. Break ties by cost so far, then x, then y."
+      },
+      {
+        "state": "short",
+        "zh": "所以先取左边，再取下面。被检查过的点，不一定属于最后的路径。",
+        "en": "That puts the left neighbor before the lower one. A node can be examined without joining the final path."
+      },
+      {
+        "state": "short",
+        "zh": "看队首变化。所有代价相同的候选中，确定的顺序让这次演算能够重现。",
+        "en": "Watch the head of the queue. A fixed order among equal candidates makes the trace reproducible."
+      }
+    ]
+  },
+  {
+    "id": "relax",
+    "kind": "relax",
+    "title": {
+      "zh": "更便宜的到达方式",
+      "en": "A cheaper way to reach the same node"
+    },
+    "units": [
+      {
+        "state": "short",
+        "zh": "还记得右边那个点吗？起初从红边过来，到达它需要十一分。",
+        "en": "Remember the node across the red edge? Reaching it directly would have cost eleven."
+      },
+      {
+        "state": "short",
+        "zh": "现在从下方绕过来，三步只花三分。更新它的最佳代价，同时改写前驱。",
+        "en": "Approaching from below takes three steps and costs three. Update the best cost and replace the predecessor."
+      },
+      {
+        "state": "short",
+        "zh": "旧记录即使仍在堆里，也会在弹出时被跳过。只保留真正改善的候选。",
+        "en": "An older entry may still sit in the heap. Skip it when popped. Only a strict improvement changes the best record."
+      }
+    ]
+  },
+  {
+    "id": "proof",
+    "kind": "proof",
+    "title": {
+      "zh": "看到目标就能停吗？",
+      "en": "When is it safe to stop?"
+    },
+    "units": [
+      {
+        "state": "short",
+        "zh": "目标第一次进入队列时，还需要检查有没有更便宜的方案。等它作为最小项出队。",
+        "en": "Discovering the goal is not the stopping rule. Wait until it leaves the queue as a minimum entry."
+      },
+      {
+        "state": "short",
+        "zh": "一次只能沿一个方向移动一格，代价至少是一。曼哈顿距离永远不会高估剩余代价。",
+        "en": "Each move changes one coordinate by one and costs at least one. Manhattan distance never overestimates the remaining cost."
+      },
+      {
+        "state": "short",
+        "zh": "沿前驱倒着追踪，再反转顺序。得到四步路径，有三次转向。这里没有另收过孔费。",
+        "en": "Follow the predecessors backward and reverse the list. This path has four steps and three turns. Vias carry no extra fee here."
+      }
+    ]
+  },
+  {
+    "id": "force",
+    "kind": "force",
+    "title": {
+      "zh": "昂贵的边也能成为唯一出口",
+      "en": "An expensive edge can be the only exit"
+    },
+    "units": [
+      {
+        "state": "forced",
+        "zh": "把起点旁边另外三个出口封住。这次只能经过已经满载的边。",
+        "en": "Block the other three exits at the start. The only remaining choice is the full edge."
+      },
+      {
+        "state": "forced",
+        "zh": "结果是十二分。高罚分会鼓励绕路，却不能保证最后没有溢出。",
+        "en": "The route costs twelve. A heavy penalty encourages detours but cannot guarantee zero overflow."
+      },
+      {
+        "state": "wall",
+        "zh": "换成一整列硬障碍。队列耗尽仍没到目标，结果是无路可走，不能把它记成零。",
+        "en": "Replace it with a solid wall. The queue empties before reaching the goal. No route is different from zero cost."
+      }
+    ]
+  },
+  {
+    "id": "bench",
+    "kind": "bench",
+    "title": {
+      "zh": "少检查了多少个点？",
+      "en": "How much search did we save?"
+    },
+    "units": [
+      {
+        "state": "base",
+        "zh": "目标换到横坐标八。忽略拥塞，按步数走七步。用同一套罚分重新计价是十七。",
+        "en": "Move the goal to column eight. Ignoring congestion takes seven steps. Rescoring that route gives seventeen."
+      },
+      {
+        "state": "base",
+        "zh": "使用带罚分的搜索，两种方法都找到九分的路径。关掉启发项，需要取出五十五个有效节点。",
+        "en": "With congestion costs, both searches find a cost of nine. Setting the heuristic to zero takes fifty five valid pops."
+      },
+      {
+        "state": "base",
+        "zh": "打开曼哈顿启发项，只需要二十一个。这是这个例子的测量结果，不能当成固定加速比。",
+        "en": "With the Manhattan heuristic, only twenty one are needed. This is a measurement on one grid, not a fixed speedup."
+      }
+    ]
+  },
+  {
+    "id": "finish",
+    "kind": "finish",
+    "title": {
+      "zh": "改变容量，检验你的判断",
+      "en": "Test your prediction by changing capacity"
+    },
+    "units": [
+      {
+        "state": "short",
+        "zh": "回到最初的两步问题。保留红边上的一条线，只把容量从一改成二。",
+        "en": "Return to the two step problem. Keep one existing wire and raise the capacity from one to two."
+      },
+      {
+        "state": "double",
+        "zh": "这一次，新线刚好放得下，直线的代价降到二。它重新成为最便宜的路径。",
+        "en": "Now the new wire fits. The direct path costs two again and becomes the cheapest choice."
+      },
+      {
+        "state": "double",
+        "zh": "接手实验，试着让路径改变，但保持起点和终点不动。用队列里的分数解释原因。",
+        "en": "Take over the experiment. Change the route without moving either endpoint. Explain why using the scores in the queue."
+      }
+    ]
+  }
+]

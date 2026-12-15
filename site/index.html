@@ -1,0 +1,76 @@
+<!doctype html>
+<html class="dark" lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DETAILED ROUTING　/　05 · Routing Lab</title>
+<link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="assets/lesson.css">
+<link rel="stylesheet" href="assets/in-film.css">
+<script type="module" src="assets/main.mjs"></script>
+<script>if(location.protocol==='file:')document.addEventListener('DOMContentLoaded',()=>{const n=document.getElementById('loading');if(n)n.textContent='请使用课程目录里的启动脚本打开实验。影片也可直接播放。 / Run the local launcher for interactive labs, or open the films below.'})</script>
+</head>
+<body id="top">
+<header><div class="wrap mast">
+<a class="logo" href="#top"><img alt="" src="assets/mark.svg">Routing Lab</a>
+<button id="menu" aria-expanded="false" aria-controls="navigation">☰</button><nav id="navigation"></nav>
+<div class="tools"><button id="language"></button><a class="codeLink" href="python/">Python ↗</a></div>
+</div><div id="progress"></div></header>
+<main>
+<div class="cover"><div class="wrap hero"><div id="opening"><div class="tag">DETAILED ROUTING　/　05</div><h1>最短的路，<br><span>代价最低吗？</span></h1><p id="loading">正在载入交互课程…　Loading lesson…</p><div class="row"><a class="action" href="media/lesson.zh.mp4">中文影片</a><a class="watch" href="media/lesson.en.mp4">English film</a></div></div><div class="visual"><div id="chip"></div><button id="swap"></button></div></div></div>
+<section id="concept" class="wrap"><div class="head"></div><div id="steps"></div></section>
+<section id="lab" class="wrap"><div class="head"></div>
+<div id="return" hidden><button></button></div>
+<div class="bench">
+<div id="presets" class="row"></div>
+<div class="benchGrid">
+<div class="instrument">
+<div class="spread"><span id="boardtitle"></span><button id="reset"></button></div>
+<svg id="board" viewBox="0 0 720 466" role="group"></svg>
+<div id="legend"></div>
+<div class="transport"><button id="play"></button><button id="prev">‹</button><input type="range" id="step" min="0" value="0"><button id="next">›</button><output id="position"></output></div>
+</div>
+<aside><div id="inputs"></div><div id="warning" role="status"></div><div id="calc"></div></aside>
+</div>
+<div id="stats"></div>
+<div id="insight" aria-live="polite"></div>
+</div>
+<details class="fold"><summary id="tabletitle"></summary><div id="tables"></div></details>
+<div id="task"></div><a class="minor" id="transfer"></a><div id="compare"></div>
+</section>
+<div class="cinema"><section class="wrap" id="film"><div class="head"></div>
+<div class="filmgrid"><div><div class="screen">
+<div id="film-frame">
+<video playsinline controls preload="none" id="lesson-video"><track id="lesson-captions" kind="subtitles" default></video>
+<div id="in-film" hidden>
+  <div class="live-header"><span id="live-time"></span><strong id="live-title"></strong></div>
+  <button id="live-start" type="button"></button>
+  <svg id="live-map" viewBox="94 268 1016 556" role="group"></svg>
+  <div id="live-readout" aria-live="polite"></div>
+  <div id="live-tools"></div>
+  <div class="live-footer">
+   <button id="live-reset"></button>
+   <button id="live-close"></button>
+   <button id="live-resume"></button>
+  </div>
+</div>
+</div>
+<div id="gate" hidden></div>
+</div><div id="video-status" role="status"></div>
+<div class="live-note"><span id="live-help"></span><button id="live-full"></button></div>
+<div class="row options">
+<label><span id="voice"></span> <select id="voice-language"><option value="zh">中文</option><option value="en">English</option></select></label>
+<label><span id="sub"></span> <select id="caption-mode"><option value="bilingual">中文 + EN</option><option value="zh">中文</option><option value="en">English</option><option value="off"></option></select></label>
+<label><span id="speed"></span> <select id="video-speed"><option>0.75</option><option selected>1</option><option>1.25</option><option>1.5</option><option>2</option></select></label>
+</div><div class="spread filmtools"><button class="action" id="jump"></button><label><input type="checkbox" id="interactive" checked> <span id="interactiveText"></span></label></div>
+</div><div id="playlist"><div class="spread"><b id="listtitle"></b><span>11</span></div><div id="chapters"></div></div></div>
+<div id="video-language-status"></div>
+<div class="row links"><a download id="download-video"></a><a download id="download-captions"></a><a id="video-transcript" href="#transcript"></a></div>
+<details class="fold" id="transcript"><summary></summary><input type="search" id="search"><div id="lines"></div></details>
+</section></div>
+<section id="quiz" class="wrap"><div class="head"></div><div id="exam"></div></section>
+<section id="notes" class="wrap"><div class="head"></div><div id="library"></div></section>
+</main>
+<footer class="wrap"></footer>
+<noscript>请启用 JavaScript 并使用本地 HTTP 服务。 Enable JavaScript and open via HTTP.</noscript>
+</body></html>

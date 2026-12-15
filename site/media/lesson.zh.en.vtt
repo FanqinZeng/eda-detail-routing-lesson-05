@@ -1,0 +1,136 @@
+WEBVTT
+
+intro-0
+00:00:00.000 --> 00:00:07.883 size:92%
+The goal is two steps away. But another net already occupies the red segment on the direct route.
+
+intro-1
+00:00:07.933 --> 00:00:15.850 size:92%
+Dropping one row and coming back adds two steps. Would you spend that extra wire?
+
+intro-2
+00:00:15.900 --> 00:00:22.450 size:92%
+Before choosing, we need a way to measure both length and congestion.
+
+layers-0
+00:00:22.500 --> 00:00:30.350 size:92%
+Zoom in on the routing grid. A horizontal step uses metal one. A vertical step uses metal two.
+
+layers-1
+00:00:30.400 --> 00:00:38.750 size:92%
+Travel in either direction consumes the same capacity. Store the two endpoints in a consistent order.
+
+layers-2
+00:00:38.800 --> 00:00:46.217 size:92%
+Gray cells forbid entry. A red edge remains available, but using it costs more.
+
+cost-0
+00:00:46.267 --> 00:00:53.550 size:92%
+Capacity is one. The first wire fits exactly. This step costs just one point.
+
+cost-1
+00:00:53.600 --> 00:01:02.250 size:92%
+With one wire present, the next one exceeds capacity by one. Add ten penalty points to the base cost of one.
+
+cost-2
+00:01:02.300 --> 00:01:09.850 size:92%
+With two wires already present, adding another exceeds capacity by two. The step now costs twenty one.
+
+race-0
+00:01:09.900 --> 00:01:17.283 size:92%
+On the direct path the first step costs eleven and the second costs one. Two steps cost twelve.
+
+race-1
+00:01:17.333 --> 00:01:25.850 size:92%
+Go down, right, up, then right. Each edge is free of other wires. Four steps cost four.
+
+race-2
+00:01:25.900 --> 00:01:33.583 size:92%
+The detour adds two steps and saves eight points. These scores model routing cost, not physical delay.
+
+heap-0
+00:01:33.633 --> 00:01:41.517 size:92%
+Start with the cost already paid, called G. Let H be the Manhattan distance to the goal.
+
+heap-1
+00:01:41.567 --> 00:01:49.617 size:92%
+Go right and pay eleven. One step remains. The sum gives this candidate a priority score of twelve.
+
+heap-2
+00:01:49.667 --> 00:01:57.883 size:92%
+Go down and pay one. Three steps remain. That makes four. Smaller scores come out of the queue first.
+
+ties-0
+00:01:57.933 --> 00:02:06.850 size:92%
+Left, down and up all score four. Break ties by cost so far, then x, then y.
+
+ties-1
+00:02:06.900 --> 00:02:14.583 size:92%
+That puts the left neighbor before the lower one. A node can be examined without joining the final path.
+
+ties-2
+00:02:14.633 --> 00:02:22.817 size:92%
+Watch the head of the queue. A fixed order among equal candidates makes the trace reproducible.
+
+relax-0
+00:02:22.867 --> 00:02:29.617 size:92%
+Remember the node across the red edge? Reaching it directly would have cost eleven.
+
+relax-1
+00:02:29.667 --> 00:02:38.017 size:92%
+Approaching from below takes three steps and costs three. Update the best cost and replace the predecessor.
+
+relax-2
+00:02:38.067 --> 00:02:46.383 size:92%
+An older entry may still sit in the heap. Skip it when popped. Only a strict improvement changes the best record.
+
+proof-0
+00:02:46.433 --> 00:02:55.183 size:92%
+Discovering the goal is not the stopping rule. Wait until it leaves the queue as a minimum entry.
+
+proof-1
+00:02:55.233 --> 00:03:04.217 size:92%
+Each move changes one coordinate by one and costs at least one. Manhattan distance never overestimates the
+remaining cost.
+
+proof-2
+00:03:04.267 --> 00:03:13.617 size:92%
+Follow the predecessors backward and reverse the list. This path has four steps and three turns. Vias carry no extra fee
+here.
+
+force-0
+00:03:13.667 --> 00:03:20.417 size:92%
+Block the other three exits at the start. The only remaining choice is the full edge.
+
+force-1
+00:03:20.467 --> 00:03:27.483 size:92%
+The route costs twelve. A heavy penalty encourages detours but cannot guarantee zero overflow.
+
+force-2
+00:03:27.533 --> 00:03:36.317 size:92%
+Replace it with a solid wall. The queue empties before reaching the goal. No route is different from zero cost.
+
+bench-0
+00:03:36.367 --> 00:03:45.217 size:92%
+Move the goal to column eight. Ignoring congestion takes seven steps. Rescoring that route gives seventeen.
+
+bench-1
+00:03:45.267 --> 00:03:55.283 size:92%
+With congestion costs, both searches find a cost of nine. Setting the heuristic to zero takes fifty five valid pops.
+
+bench-2
+00:03:55.333 --> 00:04:04.750 size:92%
+With the Manhattan heuristic, only twenty one are needed. This is a measurement on one grid, not a fixed speedup.
+
+finish-0
+00:04:04.800 --> 00:04:12.250 size:92%
+Return to the two step problem. Keep one existing wire and raise the capacity from one to two.
+
+finish-1
+00:04:12.300 --> 00:04:20.383 size:92%
+Now the new wire fits. The direct path costs two again and becomes the cheapest choice.
+
+finish-2
+00:04:20.433 --> 00:04:29.317 size:92%
+Take over the experiment. Change the route without moving either endpoint. Explain why using the scores in the
+queue.

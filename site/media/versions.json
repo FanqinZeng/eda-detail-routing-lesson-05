@@ -1,0 +1,256 @@
+{
+  "zh": {
+    "label": "中文",
+    "voice": "Tingting",
+    "video": "media/lesson.zh.mp4",
+    "poster": "media/poster.jpg",
+    "transcript": "#transcript",
+    "trackLabel": "中文 + English",
+    "captionTracks": {
+      "bilingual": "media/lesson.zh.bilingual.vtt",
+      "zh": "media/lesson.zh.zh.vtt",
+      "en": "media/lesson.zh.en.vtt"
+    },
+    "chapters": [
+      {
+        "id": "intro",
+        "start": 0,
+        "title": "两步直达，为什么要走四步？"
+      },
+      {
+        "id": "layers",
+        "start": 22.5,
+        "title": "先区分边和障碍"
+      },
+      {
+        "id": "cost",
+        "start": 46.266666666666666,
+        "title": "使用量等于容量，代价是多少？"
+      },
+      {
+        "id": "race",
+        "start": 69.89999999999999,
+        "title": "同一张图，比较两条路径"
+      },
+      {
+        "id": "heap",
+        "start": 93.63333333333333,
+        "title": "A* 怎样挑选下一点？"
+      },
+      {
+        "id": "ties",
+        "start": 117.93333333333332,
+        "title": "同分时，按什么顺序取出？"
+      },
+      {
+        "id": "relax",
+        "start": 142.86666666666665,
+        "title": "更便宜的到达方式"
+      },
+      {
+        "id": "proof",
+        "start": 166.43333333333334,
+        "title": "看到目标就能停吗？"
+      },
+      {
+        "id": "force",
+        "start": 193.66666666666669,
+        "title": "昂贵的边也能成为唯一出口"
+      },
+      {
+        "id": "bench",
+        "start": 216.3666666666667,
+        "title": "少检查了多少个点？"
+      },
+      {
+        "id": "finish",
+        "start": 244.80000000000004,
+        "title": "改变容量，检验你的判断"
+      }
+    ],
+    "scenes": [
+      {
+        "id": "intro",
+        "start": 0,
+        "end": 22.5
+      },
+      {
+        "id": "layers",
+        "start": 22.5,
+        "end": 46.266666666666666
+      },
+      {
+        "id": "cost",
+        "start": 46.266666666666666,
+        "end": 69.89999999999999
+      },
+      {
+        "id": "race",
+        "start": 69.89999999999999,
+        "end": 93.63333333333333
+      },
+      {
+        "id": "heap",
+        "start": 93.63333333333333,
+        "end": 117.93333333333332
+      },
+      {
+        "id": "ties",
+        "start": 117.93333333333332,
+        "end": 142.86666666666665
+      },
+      {
+        "id": "relax",
+        "start": 142.86666666666665,
+        "end": 166.43333333333334
+      },
+      {
+        "id": "proof",
+        "start": 166.43333333333334,
+        "end": 193.66666666666669
+      },
+      {
+        "id": "force",
+        "start": 193.66666666666669,
+        "end": 216.3666666666667
+      },
+      {
+        "id": "bench",
+        "start": 216.3666666666667,
+        "end": 244.80000000000004
+      },
+      {
+        "id": "finish",
+        "start": 244.80000000000004,
+        "end": 269.36666666666673
+      }
+    ]
+  },
+  "en": {
+    "label": "English",
+    "voice": "Samantha",
+    "video": "media/lesson.en.mp4",
+    "poster": "media/poster.en.jpg",
+    "transcript": "#transcript",
+    "trackLabel": "中文 + English",
+    "captionTracks": {
+      "bilingual": "media/lesson.en.bilingual.vtt",
+      "zh": "media/lesson.en.zh.vtt",
+      "en": "media/lesson.en.en.vtt"
+    },
+    "chapters": [
+      {
+        "id": "intro",
+        "start": 0,
+        "title": "Why take four steps instead of two?"
+      },
+      {
+        "id": "layers",
+        "start": 22.5,
+        "title": "Tracks and obstacles"
+      },
+      {
+        "id": "cost",
+        "start": 46.266666666666666,
+        "title": "What does one more wire cost?"
+      },
+      {
+        "id": "race",
+        "start": 69.89999999999999,
+        "title": "Two paths on the same grid"
+      },
+      {
+        "id": "heap",
+        "start": 93.63333333333333,
+        "title": "How does A* pick its next node?"
+      },
+      {
+        "id": "ties",
+        "start": 117.93333333333332,
+        "title": "Breaking a tie in the queue"
+      },
+      {
+        "id": "relax",
+        "start": 142.86666666666665,
+        "title": "A cheaper way to reach the same node"
+      },
+      {
+        "id": "proof",
+        "start": 166.43333333333334,
+        "title": "When is it safe to stop?"
+      },
+      {
+        "id": "force",
+        "start": 193.66666666666669,
+        "title": "An expensive edge can be the only exit"
+      },
+      {
+        "id": "bench",
+        "start": 216.3666666666667,
+        "title": "How much search did we save?"
+      },
+      {
+        "id": "finish",
+        "start": 244.80000000000004,
+        "title": "Test your prediction by changing capacity"
+      }
+    ],
+    "scenes": [
+      {
+        "id": "intro",
+        "start": 0,
+        "end": 22.5
+      },
+      {
+        "id": "layers",
+        "start": 22.5,
+        "end": 46.266666666666666
+      },
+      {
+        "id": "cost",
+        "start": 46.266666666666666,
+        "end": 69.89999999999999
+      },
+      {
+        "id": "race",
+        "start": 69.89999999999999,
+        "end": 93.63333333333333
+      },
+      {
+        "id": "heap",
+        "start": 93.63333333333333,
+        "end": 117.93333333333332
+      },
+      {
+        "id": "ties",
+        "start": 117.93333333333332,
+        "end": 142.86666666666665
+      },
+      {
+        "id": "relax",
+        "start": 142.86666666666665,
+        "end": 166.43333333333334
+      },
+      {
+        "id": "proof",
+        "start": 166.43333333333334,
+        "end": 193.66666666666669
+      },
+      {
+        "id": "force",
+        "start": 193.66666666666669,
+        "end": 216.3666666666667
+      },
+      {
+        "id": "bench",
+        "start": 216.3666666666667,
+        "end": 244.80000000000004
+      },
+      {
+        "id": "finish",
+        "start": 244.80000000000004,
+        "end": 269.36666666666673
+      }
+    ]
+  }
+}

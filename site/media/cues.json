@@ -1,0 +1,530 @@
+[
+  {
+    "id": "intro-0",
+    "start": 0,
+    "end": 7.933333333333334,
+    "duration": 7.933333333333334,
+    "audioDuration": {
+      "zh": 7.307875,
+      "en": 5.5384166666666665
+    },
+    "text": {
+      "state": "short",
+      "zh": "起点和终点只隔两步。可是中间这条红色线段，已经被另一条网占用了。",
+      "en": "The goal is two steps away. But another net already occupies the red segment on the direct route."
+    },
+    "chapter": 0
+  },
+  {
+    "id": "intro-1",
+    "start": 7.933333333333334,
+    "end": 15.9,
+    "duration": 7.966666666666667,
+    "audioDuration": {
+      "zh": 7.3435,
+      "en": 4.636458333333334
+    },
+    "text": {
+      "state": "short",
+      "zh": "如果绕到下一行，再折回来，要多走两步。你愿意付出这段额外线长吗？",
+      "en": "Dropping one row and coming back adds two steps. Would you spend that extra wire?"
+    },
+    "chapter": 0
+  },
+  {
+    "id": "intro-2",
+    "start": 15.9,
+    "end": 22.5,
+    "duration": 6.6,
+    "audioDuration": {
+      "zh": 5.714791666666667,
+      "en": 3.870416666666667
+    },
+    "text": {
+      "state": "short",
+      "zh": "先别急着选。我们需要一把能同时衡量线长与拥塞的尺子。",
+      "en": "Before choosing, we need a way to measure both length and congestion."
+    },
+    "chapter": 0
+  },
+  {
+    "id": "layers-0",
+    "start": 22.5,
+    "end": 30.4,
+    "duration": 7.9,
+    "audioDuration": {
+      "zh": 7.271041666666667,
+      "en": 6.056291666666667
+    },
+    "text": {
+      "state": "base",
+      "zh": "放大详细布线网格。横向一步走第一层金属，纵向一步走第二层金属。",
+      "en": "Zoom in on the routing grid. A horizontal step uses metal one. A vertical step uses metal two."
+    },
+    "chapter": 1
+  },
+  {
+    "id": "layers-1",
+    "start": 30.4,
+    "end": 38.8,
+    "duration": 8.4,
+    "audioDuration": {
+      "zh": 7.781583333333334,
+      "en": 5.851666666666667
+    },
+    "text": {
+      "state": "base",
+      "zh": "同一段线，向右走和向左走，共用同一份容量。端点对要按固定顺序记账。",
+      "en": "Travel in either direction consumes the same capacity. Store the two endpoints in a consistent order."
+    },
+    "chapter": 1
+  },
+  {
+    "id": "layers-2",
+    "start": 38.8,
+    "end": 46.266666666666666,
+    "duration": 7.466666666666667,
+    "audioDuration": {
+      "zh": 6.826208333333334,
+      "en": 4.763583333333333
+    },
+    "text": {
+      "state": "base",
+      "zh": "灰色方块完全禁止进入。红色的边可以通过，只是要付更高的代价。",
+      "en": "Gray cells forbid entry. A red edge remains available, but using it costs more."
+    },
+    "chapter": 1
+  },
+  {
+    "id": "cost-0",
+    "start": 46.266666666666666,
+    "end": 53.6,
+    "duration": 7.333333333333333,
+    "audioDuration": {
+      "zh": 6.7167916666666665,
+      "en": 5.421625
+    },
+    "text": {
+      "state": "clean",
+      "zh": "容量是一。现在没有占用，加一条线刚好装下。这一步只收一分。",
+      "en": "Capacity is one. The first wire fits exactly. This step costs just one point."
+    },
+    "chapter": 2
+  },
+  {
+    "id": "cost-1",
+    "start": 53.6,
+    "end": 62.3,
+    "duration": 8.7,
+    "audioDuration": {
+      "zh": 8.095875,
+      "en": 6.91025
+    },
+    "text": {
+      "state": "short",
+      "zh": "已经有一条线，再走一次就超出一条。基础一分，加十分罚分，一共十一分。",
+      "en": "With one wire present, the next one exceeds capacity by one. Add ten penalty points to the base cost of one."
+    },
+    "chapter": 2
+  },
+  {
+    "id": "cost-2",
+    "start": 62.3,
+    "end": 69.89999999999999,
+    "duration": 7.6,
+    "audioDuration": {
+      "zh": 6.345041666666667,
+      "en": 6.503916666666667
+    },
+    "text": {
+      "state": "more",
+      "zh": "如果原来已有两条，再进来就超出两条。代价变为二十一分。",
+      "en": "With two wires already present, adding another exceeds capacity by two. The step now costs twenty one."
+    },
+    "chapter": 2
+  },
+  {
+    "id": "race-0",
+    "start": 69.89999999999999,
+    "end": 77.33333333333333,
+    "duration": 7.433333333333334,
+    "audioDuration": {
+      "zh": 6.818791666666667,
+      "en": 5.590625
+    },
+    "text": {
+      "state": "short",
+      "zh": "沿直线走，第一步十一分，第二步一分。两步走完，总计十二分。",
+      "en": "On the direct path the first step costs eleven and the second costs one. Two steps cost twelve."
+    },
+    "chapter": 3
+  },
+  {
+    "id": "race-1",
+    "start": 77.33333333333333,
+    "end": 85.89999999999999,
+    "duration": 8.566666666666666,
+    "audioDuration": {
+      "zh": 7.957583333333333,
+      "en": 6.126
+    },
+    "text": {
+      "state": "short",
+      "zh": "另一条路先下移，再向右，接着上移，最后向右。四条空边，一共四分。",
+      "en": "Go down, right, up, then right. Each edge is free of other wires. Four steps cost four."
+    },
+    "chapter": 3
+  },
+  {
+    "id": "race-2",
+    "start": 85.89999999999999,
+    "end": 93.63333333333333,
+    "duration": 7.733333333333333,
+    "audioDuration": {
+      "zh": 7.13325,
+      "en": 6.316291666666666
+    },
+    "text": {
+      "state": "short",
+      "zh": "绕路多走两步，却省下八分。这里的分数是教学代价，不是实际延迟。",
+      "en": "The detour adds two steps and saves eight points. These scores model routing cost, not physical delay."
+    },
+    "chapter": 3
+  },
+  {
+    "id": "heap-0",
+    "start": 93.63333333333333,
+    "end": 101.56666666666666,
+    "duration": 7.933333333333334,
+    "audioDuration": {
+      "zh": 7.077791666666666,
+      "en": 5.08725
+    },
+    "text": {
+      "state": "short",
+      "zh": "从起点出发。已经付出的代价记作 G。到目标的曼哈顿距离记作 H。",
+      "en": "Start with the cost already paid, called G. Let H be the Manhattan distance to the goal."
+    },
+    "chapter": 4
+  },
+  {
+    "id": "heap-1",
+    "start": 101.56666666666666,
+    "end": 109.66666666666666,
+    "duration": 8.1,
+    "audioDuration": {
+      "zh": 7.475083333333333,
+      "en": 6.121958333333334
+    },
+    "text": {
+      "state": "short",
+      "zh": "直接向右，已经花了十一分，还差一步。两项相加，候选分数是十二。",
+      "en": "Go right and pay eleven. One step remains. The sum gives this candidate a priority score of twelve."
+    },
+    "chapter": 4
+  },
+  {
+    "id": "heap-2",
+    "start": 109.66666666666666,
+    "end": 117.93333333333332,
+    "duration": 8.266666666666667,
+    "audioDuration": {
+      "zh": 7.653666666666667,
+      "en": 6.354333333333333
+    },
+    "text": {
+      "state": "short",
+      "zh": "向下走只花一分，还差三步。候选分数是四。分数越小，越优先取出。",
+      "en": "Go down and pay one. Three steps remain. That makes four. Smaller scores come out of the queue first."
+    },
+    "chapter": 4
+  },
+  {
+    "id": "ties-0",
+    "start": 117.93333333333332,
+    "end": 126.89999999999999,
+    "duration": 8.966666666666667,
+    "audioDuration": {
+      "zh": 8.340666666666667,
+      "en": 5.809958333333333
+    },
+    "text": {
+      "state": "short",
+      "zh": "左、下、上三个方向的分数都是四。先比已付代价，再按横坐标和纵坐标排序。",
+      "en": "Left, down and up all score four. Break ties by cost so far, then x, then y."
+    },
+    "chapter": 5
+  },
+  {
+    "id": "ties-1",
+    "start": 126.89999999999999,
+    "end": 134.63333333333333,
+    "duration": 7.733333333333333,
+    "audioDuration": {
+      "zh": 7.02625,
+      "en": 5.698875
+    },
+    "text": {
+      "state": "short",
+      "zh": "所以先取左边，再取下面。被检查过的点，不一定属于最后的路径。",
+      "en": "That puts the left neighbor before the lower one. A node can be examined without joining the final path."
+    },
+    "chapter": 5
+  },
+  {
+    "id": "ties-2",
+    "start": 134.63333333333333,
+    "end": 142.86666666666665,
+    "duration": 8.233333333333333,
+    "audioDuration": {
+      "zh": 7.620166666666667,
+      "en": 5.28475
+    },
+    "text": {
+      "state": "short",
+      "zh": "看队首变化。所有代价相同的候选中，确定的顺序让这次演算能够重现。",
+      "en": "Watch the head of the queue. A fixed order among equal candidates makes the trace reproducible."
+    },
+    "chapter": 5
+  },
+  {
+    "id": "relax-0",
+    "start": 142.86666666666665,
+    "end": 149.66666666666666,
+    "duration": 6.8,
+    "audioDuration": {
+      "zh": 6.090958333333333,
+      "en": 4.419125
+    },
+    "text": {
+      "state": "short",
+      "zh": "还记得右边那个点吗？起初从红边过来，到达它需要十一分。",
+      "en": "Remember the node across the red edge? Reaching it directly would have cost eleven."
+    },
+    "chapter": 6
+  },
+  {
+    "id": "relax-1",
+    "start": 149.66666666666666,
+    "end": 158.06666666666666,
+    "duration": 8.4,
+    "audioDuration": {
+      "zh": 7.793,
+      "en": 6.010625
+    },
+    "text": {
+      "state": "short",
+      "zh": "现在从下方绕过来，三步只花三分。更新它的最佳代价，同时改写前驱。",
+      "en": "Approaching from below takes three steps and costs three. Update the best cost and replace the predecessor."
+    },
+    "chapter": 6
+  },
+  {
+    "id": "relax-2",
+    "start": 158.06666666666666,
+    "end": 166.43333333333334,
+    "duration": 8.366666666666667,
+    "audioDuration": {
+      "zh": 7.006,
+      "en": 6.730458333333333
+    },
+    "text": {
+      "state": "short",
+      "zh": "旧记录即使仍在堆里，也会在弹出时被跳过。只保留真正改善的候选。",
+      "en": "An older entry may still sit in the heap. Skip it when popped. Only a strict improvement changes the best record."
+    },
+    "chapter": 6
+  },
+  {
+    "id": "proof-0",
+    "start": 166.43333333333334,
+    "end": 175.23333333333335,
+    "duration": 8.8,
+    "audioDuration": {
+      "zh": 8.026083333333334,
+      "en": 5.009833333333333
+    },
+    "text": {
+      "state": "short",
+      "zh": "目标第一次进入队列时，还需要检查有没有更便宜的方案。等它作为最小项出队。",
+      "en": "Discovering the goal is not the stopping rule. Wait until it leaves the queue as a minimum entry."
+    },
+    "chapter": 7
+  },
+  {
+    "id": "proof-1",
+    "start": 175.23333333333335,
+    "end": 184.26666666666668,
+    "duration": 9.033333333333333,
+    "audioDuration": {
+      "zh": 8.095875,
+      "en": 7.312
+    },
+    "text": {
+      "state": "short",
+      "zh": "一次只能沿一个方向移动一格，代价至少是一。曼哈顿距离永远不会高估剩余代价。",
+      "en": "Each move changes one coordinate by one and costs at least one. Manhattan distance never overestimates the remaining cost."
+    },
+    "chapter": 7
+  },
+  {
+    "id": "proof-2",
+    "start": 184.26666666666668,
+    "end": 193.66666666666669,
+    "duration": 9.4,
+    "audioDuration": {
+      "zh": 8.780875,
+      "en": 7.582791666666667
+    },
+    "text": {
+      "state": "short",
+      "zh": "沿前驱倒着追踪，再反转顺序。得到四步路径，有三次转向。这里没有另收过孔费。",
+      "en": "Follow the predecessors backward and reverse the list. This path has four steps and three turns. Vias carry no extra fee here."
+    },
+    "chapter": 7
+  },
+  {
+    "id": "force-0",
+    "start": 193.66666666666669,
+    "end": 200.4666666666667,
+    "duration": 6.8,
+    "audioDuration": {
+      "zh": 5.921083333333334,
+      "en": 4.613833333333333
+    },
+    "text": {
+      "state": "forced",
+      "zh": "把起点旁边另外三个出口封住。这次只能经过已经满载的边。",
+      "en": "Block the other three exits at the start. The only remaining choice is the full edge."
+    },
+    "chapter": 8
+  },
+  {
+    "id": "force-1",
+    "start": 200.4666666666667,
+    "end": 207.53333333333336,
+    "duration": 7.066666666666666,
+    "audioDuration": {
+      "zh": 6.286208333333334,
+      "en": 5.759041666666667
+    },
+    "text": {
+      "state": "forced",
+      "zh": "结果是十二分。高罚分会鼓励绕路，却不能保证最后没有溢出。",
+      "en": "The route costs twelve. A heavy penalty encourages detours but cannot guarantee zero overflow."
+    },
+    "chapter": 8
+  },
+  {
+    "id": "force-2",
+    "start": 207.53333333333336,
+    "end": 216.3666666666667,
+    "duration": 8.833333333333334,
+    "audioDuration": {
+      "zh": 8.231,
+      "en": 6.218666666666667
+    },
+    "text": {
+      "state": "wall",
+      "zh": "换成一整列硬障碍。队列耗尽仍没到目标，结果是无路可走，不能把它记成零。",
+      "en": "Replace it with a solid wall. The queue empties before reaching the goal. No route is different from zero cost."
+    },
+    "chapter": 8
+  },
+  {
+    "id": "bench-0",
+    "start": 216.3666666666667,
+    "end": 225.2666666666667,
+    "duration": 8.9,
+    "audioDuration": {
+      "zh": 8.281958333333334,
+      "en": 6.459416666666667
+    },
+    "text": {
+      "state": "base",
+      "zh": "目标换到横坐标八。忽略拥塞，按步数走七步。用同一套罚分重新计价是十七。",
+      "en": "Move the goal to column eight. Ignoring congestion takes seven steps. Rescoring that route gives seventeen."
+    },
+    "chapter": 9
+  },
+  {
+    "id": "bench-1",
+    "start": 225.2666666666667,
+    "end": 235.33333333333337,
+    "duration": 10.066666666666666,
+    "audioDuration": {
+      "zh": 9.45175,
+      "en": 7.537958333333333
+    },
+    "text": {
+      "state": "base",
+      "zh": "使用带罚分的搜索，两种方法都找到九分的路径。关掉启发项，需要取出五十五个有效节点。",
+      "en": "With congestion costs, both searches find a cost of nine. Setting the heuristic to zero takes fifty five valid pops."
+    },
+    "chapter": 9
+  },
+  {
+    "id": "bench-2",
+    "start": 235.33333333333337,
+    "end": 244.80000000000004,
+    "duration": 9.466666666666667,
+    "audioDuration": {
+      "zh": 8.386666666666667,
+      "en": 6.64325
+    },
+    "text": {
+      "state": "base",
+      "zh": "打开曼哈顿启发项，只需要二十一个。这是这个例子的测量结果，不能当成固定加速比。",
+      "en": "With the Manhattan heuristic, only twenty one are needed. This is a measurement on one grid, not a fixed speedup."
+    },
+    "chapter": 9
+  },
+  {
+    "id": "finish-0",
+    "start": 244.80000000000004,
+    "end": 252.30000000000004,
+    "duration": 7.5,
+    "audioDuration": {
+      "zh": 6.872625,
+      "en": 5.545958333333333
+    },
+    "text": {
+      "state": "short",
+      "zh": "回到最初的两步问题。保留红边上的一条线，只把容量从一改成二。",
+      "en": "Return to the two step problem. Keep one existing wire and raise the capacity from one to two."
+    },
+    "chapter": 10
+  },
+  {
+    "id": "finish-1",
+    "start": 252.30000000000004,
+    "end": 260.4333333333334,
+    "duration": 8.133333333333333,
+    "audioDuration": {
+      "zh": 7.45225,
+      "en": 5.149875
+    },
+    "text": {
+      "state": "double",
+      "zh": "这一次，新线刚好放得下，直线的代价降到二。它重新成为最便宜的路径。",
+      "en": "Now the new wire fits. The direct path costs two again and becomes the cheapest choice."
+    },
+    "chapter": 10
+  },
+  {
+    "id": "finish-2",
+    "start": 260.4333333333334,
+    "end": 269.36666666666673,
+    "duration": 8.933333333333334,
+    "audioDuration": {
+      "zh": 8.317916666666667,
+      "en": 6.478291666666666
+    },
+    "text": {
+      "state": "double",
+      "zh": "接手实验，试着让路径改变，但保持起点和终点不动。用队列里的分数解释原因。",
+      "en": "Take over the experiment. Change the route without moving either endpoint. Explain why using the scores in the queue."
+    },
+    "chapter": 10
+  }
+]

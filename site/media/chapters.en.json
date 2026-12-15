@@ -1,0 +1,57 @@
+[
+  {
+    "id": "intro",
+    "start": 0,
+    "title": "Why take four steps instead of two?"
+  },
+  {
+    "id": "layers",
+    "start": 22.5,
+    "title": "Tracks and obstacles"
+  },
+  {
+    "id": "cost",
+    "start": 46.266666666666666,
+    "title": "What does one more wire cost?"
+  },
+  {
+    "id": "race",
+    "start": 69.89999999999999,
+    "title": "Two paths on the same grid"
+  },
+  {
+    "id": "heap",
+    "start": 93.63333333333333,
+    "title": "How does A* pick its next node?"
+  },
+  {
+    "id": "ties",
+    "start": 117.93333333333332,
+    "title": "Breaking a tie in the queue"
+  },
+  {
+    "id": "relax",
+    "start": 142.86666666666665,
+    "title": "A cheaper way to reach the same node"
+  },
+  {
+    "id": "proof",
+    "start": 166.43333333333334,
+    "title": "When is it safe to stop?"
+  },
+  {
+    "id": "force",
+    "start": 193.66666666666669,
+    "title": "An expensive edge can be the only exit"
+  },
+  {
+    "id": "bench",
+    "start": 216.3666666666667,
+    "title": "How much search did we save?"
+  },
+  {
+    "id": "finish",
+    "start": 244.80000000000004,
+    "title": "Test your prediction by changing capacity"
+  }
+]
