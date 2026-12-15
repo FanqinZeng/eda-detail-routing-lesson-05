@@ -20,11 +20,11 @@ python3 scripts/serve.py --port 8373
 
 ## 直接操作影片
 
-打开 [网页播放器](https://fanqinzeng.github.io/eda-detail-routing-lesson-05/?lang=zh#film)，不必先切到实验区。点击起点右侧的轨道切换占用，点击节点切换障碍，拖动 S 或 T 重新选路。可用左右步进按钮检查队列。操作时旁白暂停，按“继续讲解”从原时间继续。若想保留改动进行进一步分析，点“转到完整实验”。放大操作请使用“互动全屏”。
+打开 [网页播放器](https://fanqinzeng.github.io/eda-detail-routing-lesson-05/?lang=zh#film)，不必先切到实验区。点击起点右侧的轨道切换占用，点击节点切换障碍，拖动 S 或 T 重新选路。可用左右步进按钮检查队列。原片会暂停。拖动时播放器下方即时显示变化和原因，松手后用当前配音讲解新结果。连续操作只播最后一次。点“重听”可再听一遍，关闭语音仍可读文字。按“继续原片”回到原例的暂停位置。若想保留改动进行进一步分析，点“转到完整实验”。放大操作请使用“互动全屏”。
 
-![片内计算](docs/qa/film-editing.png)
+![操作后的数值变化、语音讲解和下一步提示](docs/qa/commentary.png)
 
-Drag or tap the highlighted objects in the web player to pause and recalculate. Use **Resume film** to continue the original explanation or **Open full lab** to transfer edits. Downloaded MP4 files contain the narrated film and subtitles. The interactive layer runs in the website.
+Drag or tap a highlighted object. The explanation updates while you drag. On release, the selected voice explains the new result. Replay or mute this feedback below the picture. Use **Resume film** to continue the original explanation or **Open full lab** to transfer edits. Downloaded MP4 files contain the narrated film and subtitles. The interactive layer runs in the website.
 
 ## 教学路线
 
@@ -49,8 +49,11 @@ python3 scripts/render.py zh
 python3 scripts/render.py en
 python3 scripts/materials.py
 python3 scripts/verify-media.py
+# Optional on macOS after changing narration in site/assets/explain.mjs
+python3 scripts/build-commentary.py
 python3 scripts/check-browser.py --url http://127.0.0.1:8373/
 python3 scripts/check-in-film.py --url http://127.0.0.1:8373/
+python3 scripts/check-commentary.py --url http://127.0.0.1:8373/
 ```
 
 [Design](docs/course-design.md) · [Verification](PROGRESS.md) · [Credits and dependencies](THIRD_PARTY_NOTICES.md) · [Code license](LICENSE) · [Teaching content](LICENSE-CONTENT.md)

@@ -1,3 +1,4 @@
+import {commentary} from './commentary.mjs';
 import {setup} from './engine.mjs';
 import {scene,hotspots,draw,press,move,adjust,keyboard} from './on-screen.mjs';
 
@@ -5,6 +6,7 @@ import {scene,hotspots,draw,press,move,adjust,keyboard} from './on-screen.mjs';
 export function interactiveFilm({T,video,cues,resumeVideo,closeQuiz}){
  const $=s=>document.querySelector(s),layer=$('#in-film'),map=$('#live-map');
  const screen=$('.screen'),start=$('#live-start'),tools=$('#live-tools'),readout=$('#live-readout');
+ const coach=commentary(video,T);
  let live=null,seed=null,drag=null,tag='',frameId=null,frameTime=0;
  function at(time){
   const list=cues();
@@ -27,7 +29,7 @@ export function interactiveFilm({T,video,cues,resumeVideo,closeQuiz}){
   const hint=hotspots(c,T);
   map.innerHTML=hint.svg;
   start.textContent='✥  '+hint.label;
-  $('#live-help').textContent=hint.help;
+  $('#live-help').textContent=hint.help+T(' 操作后会按结果讲解。',' Hear an explanation after each edit.');
   map.setAttribute('aria-label',hint.label);
  }
  function tick(){
@@ -40,6 +42,7 @@ export function interactiveFilm({T,video,cues,resumeVideo,closeQuiz}){
  function render(){
   if(!live)return;
   const view=draw(live,T);
+  coach.update(live);
   map.innerHTML=view.svg;
   map.setAttribute('aria-label',view.help);
   $('#live-title').textContent=view.title;
@@ -65,11 +68,12 @@ export function interactiveFilm({T,video,cues,resumeVideo,closeQuiz}){
   map.setAttribute('tabindex','0');
   video.inert=true;
   render();
-  if(!fromPointer)map.focus({preventScroll:true});
+  if(!fromPointer){map.focus({preventScroll:true});coach.start(160)}
   return true;
  }
  function leave(){
   if(!live)return;
+  coach.hide();
   live=seed=drag=null;
   layer.classList.remove('editing','holding');
   $('#film-frame').classList.remove('editing');
@@ -86,7 +90,7 @@ export function interactiveFilm({T,video,cues,resumeVideo,closeQuiz}){
  function language(){
   $('#live-close').textContent=T('返回原画面','Original frame');
   $('#live-reset').textContent=T('↺ 重置','↺ Reset');
-  $('#live-resume').textContent=T('▶ 继续讲解','▶ Resume film');
+  $('#live-resume').textContent=T('▶ 继续原片','▶ Resume film');
   $('#live-full').textContent=document.fullscreenElement===screen?T('退出全屏','Exit full screen'):T('⛶ 互动全屏','⛶ Full player');
   $('#live-full').hidden=!screen.requestFullscreen;
   if(live)render();else sync(video.currentTime,true);
@@ -108,7 +112,9 @@ export function interactiveFilm({T,video,cues,resumeVideo,closeQuiz}){
   map.focus({preventScroll:true});
   map.setPointerCapture(e.pointerId);
   drag={origin,handle,id:e.pointerId,listRow:first&&live.id==='table'};
+  coach.begin(live);
   press(live,drag);
+  coach.holding();
   render();
  });
  map.addEventListener('pointermove',e=>{
@@ -118,17 +124,24 @@ export function interactiveFilm({T,video,cues,resumeVideo,closeQuiz}){
  function release(e){
   if(!drag||e.pointerId!==drag.id)return;
   drag=null;layer.classList.remove('holding');
+  if(e.type==='pointerup')coach.start(140);else coach.stop();
  }
  for(const name of ['pointerup','pointercancel','lostpointercapture'])map.addEventListener(name,release);
  map.addEventListener('keydown',e=>{
-  if(live&&keyboard(live,e)){e.preventDefault();render()}
+  if(!live||!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Enter'].includes(e.key))return;
+  const before=structuredClone(live);
+  if(keyboard(live,e)){
+   e.preventDefault();
+   coach.begin(before);render();
+   if(JSON.stringify(before.state)!==JSON.stringify(live.state))coach.start(330);
+  }
  });
  tools.onclick=e=>{
   const op=e.target.closest('[data-op]')?.dataset.op;
-  if(op&&live){adjust(live,op);render()}
+  if(op&&live){coach.begin(live);adjust(live,op);render();coach.start(190)}
  };
  start.onclick=()=>enter();
- $('#live-reset').onclick=()=>{live=structuredClone(seed);render()};
+ $('#live-reset').onclick=()=>{coach.hide();live=structuredClone(seed);render();coach.start(160)};
  $('#live-close').onclick=()=>{leave();start.focus({preventScroll:true})};
  $('#live-resume').onclick=()=>{leave();video.focus({preventScroll:true});resumeVideo()};
  layer.addEventListener('keydown',e=>{
@@ -141,6 +154,7 @@ export function interactiveFilm({T,video,cues,resumeVideo,closeQuiz}){
   }catch{$('#video-status').textContent=T('浏览器未提供互动全屏，可继续在页面内操作。','Fullscreen is unavailable. Use the inline player.')}
  };
  document.addEventListener('fullscreenchange',language);
+ document.addEventListener('lessonlanguagechange',()=>{if(live)queueMicrotask(coach.language)});
  video.addEventListener('play',()=>{leave();tick()});
  video.addEventListener('pause',()=>{
   if(frameId!=null){video.cancelVideoFrameCallback(frameId);frameId=null}

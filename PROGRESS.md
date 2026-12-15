@@ -2,6 +2,12 @@
 
 [课程主页](https://fanqinzeng.github.io/eda-detail-routing-lesson-05/) · [GitHub Pages 部署记录](https://github.com/FanqinZeng/eda-detail-routing-lesson-05/actions/workflows/pages.yml)
 
+## 2026-12-15 · 片内动态讲解
+
+播放器对比手势开始时和当前的求解结果。拖动时更新文字，松手后从本地音轨选取匹配的完整语句。数值与提示由当前模型决定。语音沿用 Tingting 和 Samantha，不需要在线语音服务。继续原片会停止操作讲解。
+
+[讲解规则](site/assets/explain.mjs) · [音频生成](scripts/build-commentary.py) · [浏览器语音检查](docs/qa/commentary.json)
+
 ## 本地验收
 
 2026-12-12 · 详细布线 05 · 最短的路，代价最低吗？

@@ -46,7 +46,7 @@
   <div class="live-header"><span id="live-time"></span><strong id="live-title"></strong></div>
   <button id="live-start" type="button"></button>
   <svg id="live-map" viewBox="94 268 1016 556" role="group"></svg>
-  <div id="live-readout" aria-live="polite"></div>
+  <div id="live-readout"></div>
   <div id="live-tools"></div>
   <div class="live-footer">
    <button id="live-reset"></button>
@@ -55,6 +55,19 @@
   </div>
 </div>
 </div>
+<section id="commentary" hidden aria-labelledby="comment-label">
+ <div class="comment-head">
+  <span class="comment-meter" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  <strong id="comment-label"></strong>
+  <span id="comment-delta"></span>
+  <div class="comment-control">
+   <button type="button" id="comment-replay"></button>
+   <button type="button" id="comment-voice"></button>
+  </div>
+ </div>
+ <p id="comment-text" aria-live="polite" aria-atomic="true"></p>
+ <p id="comment-hint"></p>
+</section>
 <div id="gate" hidden></div>
 </div><div id="video-status" role="status"></div>
 <div class="live-note"><span id="live-help"></span><button id="live-full"></button></div>

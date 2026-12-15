@@ -59,3 +59,36 @@
 }
 @media(prefers-reduced-motion:reduce){#live-map .film-ring{animation:none}}
 
+
+/* Keep the gesture surface anchored. The explanation grows below the film. */
+#commentary{background:#102e37;color:#eff8f5;border-radius:0 0 12px 12px;padding:14px 5% 16px;box-shadow:inset 0 1px #33525a}
+#commentary[hidden]{display:none}
+#film-frame.editing #in-film{border-radius:10px 10px 0 0}
+.comment-head,.comment-control,.comment-meter{display:flex;align-items:center;gap:10px}
+.comment-head{font-size:14px;color:#a2ebd6;flex-wrap:wrap;line-height:1.45}
+#comment-delta{color:#ffd481;font:600 14px/1.4 var(--mono);overflow-wrap:anywhere}
+.comment-control{margin-left:auto;gap:8px}
+.comment-control button{color:#cae3e5;border:1px solid #48727a;border-radius:7px;padding:5px 11px;min-height:34px;font-size:13px}
+.comment-control button:not(:disabled):hover,.comment-control [aria-pressed=true]{color:#b1f3de;background:#174641;border-color:#4d9586}
+#comment-text{margin-top:8px;font-weight:500;font-size:clamp(16px,2cqw,20px);line-height:1.52}
+#comment-hint{font-size:14px;color:#b2cdd2;line-height:1.55;margin-top:5px}
+.comment-meter{gap:3px;height:20px}
+.comment-meter i{width:3px;height:7px;border-radius:3px;background:currentColor}
+.comment-meter i:nth-child(2){height:18px;animation-delay:-.32s}
+.comment-meter i:nth-child(3){height:13px;animation-delay:-.15s}
+.comment-meter i:last-child{height:9px;animation-delay:-.43s}
+@keyframes speak{to{transform:scaleY(.34)}}
+@media(prefers-reduced-motion:no-preference){
+ #commentary[data-status="speaking"] i{animation-name:speak;animation-iteration-count:infinite;animation-direction:alternate;animation-duration:.46s}
+}
+.screen:fullscreen:has(#film-frame.editing){justify-content:safe center}
+.screen:fullscreen:has(.holding) #commentary{display:none}
+.screen:fullscreen:has(#film-frame.editing):not(:has(.holding)) :is(#film-frame,#commentary){width:min(100vw,max(590px,(100dvh - 184px)*16/9));flex:none}
+@media(max-width:760px){
+ #commentary{padding:13px 14px 16px}
+ .comment-head{gap:6px 8px}
+ .comment-control{gap:6px}
+ .comment-control button{padding:6px 9px}
+ #comment-delta{order:3;width:100%}
+ #comment-hint{font-size:13px}
+}
